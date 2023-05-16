@@ -46,15 +46,7 @@ The project should be created as follow:
 ├── package-lock.json
 ├── package.json
 ├── src
-│   ├── index.ts
-│   ├── models
-│   │   ├── samplemodel.spec.ts
-│   │   └── samplemodel.ts
-│   └── services
-│       ├── sampleservice.spec.ts
-│       └── sampleservice.ts
-├── test
-│   └── config.json
+│   └── index.ts
 ├── tsconfig.json
 ├── typedoc.json
 ├── webda.config.json
