@@ -53,27 +53,6 @@ The project should be created as follow:
 └── webda.module.json
 ```
 
-To run the project, you can use `yarn webda debug` or `yarn webda serve`.
-To expose the tutorial UI to visualize better the progress, we will define a ProxyService.
-
-Update `webda.config.json` to
-
-```
-{
-  "services": {
-    "Frontend": {
-      "type": "ProxyService",
-      "backend": "http://localhost:3000",
-      "url": "/ui"
-    },
-    "Openapi": {
-      "type": "ProxyService",
-      "backend": "https://raw.githubusercontent.com/swagger-api/swagger-editor/master/dist/",
-      "url": "/openapi"
-    }
-  }
-}
-```
 
 Now, let's create our contact model.
 
@@ -204,6 +183,9 @@ You can serve your api already:
 ```
 yarn webda debug
 ```
+
+You have a frontend available to test the API: https://loopingz.github.io/webda.io-tutorial/
+
 
 If you prefer `GraphQL`, you can use our module:
 
