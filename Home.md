@@ -492,12 +492,12 @@ Create a deployment `deployments/kubernetes.json`:
 ```
 
 {
-"services": {
-"Registry": {
-"type": "Webda/DynamoDB",
-"table": "contacts-application"
-}
-}
+  "services": {
+    "Registry": {
+      "type": "Webda/DynamoDB",
+      "table": "contacts-application"
+    }
+  }
 }
 
 ```
