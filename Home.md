@@ -19,7 +19,7 @@ npx @webda/shell init webda:app
 This is a default output
 
 ```
-? Your module name @webda/contacts
+? Your module name webda-contacts
 ? Your module description My own contact list
 ? Version 1.0.0
 ? Keywords (separate by comma) webda-module
@@ -27,14 +27,14 @@ This is a default output
 ? Would you like to publish on GitHub? Yes
 ? Would you like to enable SonarCloud.io? No
 ? Would you like to enable codecov? No
-? Would you like to use GitHub Action? Yes
+? Would you like to use GitHub Action? No
 ? Would you like to publish on npm on tags? Yes
 ? Do you want to use prettier? Yes
 ? Do you want to use husky? Yes
 ? Do you want to use typedoc? Yes
-? Do you want to use auto-version on push on main? Yes
+? Do you want to use auto-version on push on main? No
 ? Your npm email loopingz@loopingz.com
-? Repository (format: username/repo) loopingz/webda-tutorial
+? Repository (format: username/repo) loopingz/webda.io-tutorial
 ? Do you want to use github-pages for documentation Yes
 ```
 
@@ -413,6 +413,7 @@ Add the following configuration to your `webda.config.json`
 Then add the following to your `Contact` model:
 
 ```
+import { Binaries, Expose, OwnerModel } from "@webda/core";
 ...
 export class Contact extends OwnerModel {
   ...
@@ -443,6 +444,7 @@ To allow the frontend application to know that we now have photos available, let
 ```
 import { Action, Binaries, Expose, OwnerModel, WebContext } from "@webda/core";
 ...
+import { Action, Binaries, Expose, OwnerModel, WebContext } from "@webda/core";
 export class Contact extends OwnerModel {
   ...
   @Action({
