@@ -164,7 +164,8 @@ Add inside `webda.config.json`
   "parameters": {},
   "services": {
     "DomainService": {
-      "type": "RESTDomainService"
+      "type": "RESTDomainService",
+      "queryMethod": "GET"
     }
   },
   "module": {}
