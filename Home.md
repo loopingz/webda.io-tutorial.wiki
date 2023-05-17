@@ -444,7 +444,9 @@ import { Action, Binaries, Expose, OwnerModel, WebContext } from "@webda/core";
 ...
 export class Contact extends OwnerModel {
   ...
-  @Action()
+  @Action({
+    methods: ["GET"],
+  })
   static async version(context: WebContext): Promise<void> {
     context.write({
       version: 2,
