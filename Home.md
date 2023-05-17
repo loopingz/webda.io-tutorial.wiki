@@ -87,7 +87,7 @@ export class Contact extends CoreModel {
 }
 ```
 
-We want to add the fields for a contact and for now let's authorize everything.
+We want to add the fields for contact and for now, let's authorize everything.
 
 ```
 import { CoreModel } from "@webda/core";
@@ -97,11 +97,11 @@ import { CoreModel } from "@webda/core";
  */
 export class Contact extends CoreModel {
     /**
-     * First name for our contact
+     * First name of our contact
      */
     firstName: string;
     /**
-     * Last name for our contact
+     * Last name of our contact
      */
     lastName: string;
     /**
@@ -179,7 +179,7 @@ yarn build
 yarn webda openapi openapi.yaml
 ```
 
-You can serve your api already:
+You can serve your API already:
 
 ```
 yarn webda debug
@@ -213,7 +213,7 @@ And just define the service by adding to your `webda.config.json`, it will add a
 }
 ```
 
-Now, you can run the application and test the api:
+Now, you can run the application and test the API:
 
 ```
 yarn webda debug
@@ -221,7 +221,7 @@ yarn webda debug
 
 ## Unit test
 
-Modify the Contact model to only authorize authenticated user to do anything.
+Modify the Contact model to only authorize an authenticated user to do anything.
 
 ```
 ...
@@ -269,11 +269,11 @@ yarn test
 
 If you reload the application, no contacts are displayed now, as it requires a logged user.
 
-Now that our Contact only authorize logged user, we need to be able to login.
+Now that our Contact only authorizes logged user, we need to be able to login.
 
 If you refresh the application, now the API is called but no results are returned because there is no current user.
 
-We have several choice for authentication:
+We have several choices for authentication:
 
 - OAuth
 - Login/Password
@@ -288,7 +288,7 @@ The `Ident` model is the different types of idents: emails, or others that are l
 We will use the default models for now, but you can create your own by extending the `User` and `Ident` models.
 
 Add an authentication service, by editing the `webda.config.json`
-The authentication service requires an mailer service to send email to users.
+The authentication service requires a mailer service to send emails to users.
 By setting the `postValidation` to `true` we allow the user to login before validating his email.
 
 ```
@@ -309,7 +309,7 @@ By setting the `postValidation` to `true` we allow the user to login before vali
 
 Routes added by the authentication service:
 
-- `GET /auth/me` route is added to get current user.
+- `GET /auth/me` route is added to get the current user.
 - `GET /auth` route is added to list the type of authentication available.
 - `POST /auth` route is added to login with a specific type of authentication.
 
@@ -347,9 +347,9 @@ You can add Google Authentication, by adding the following configuration to your
 
 You also need to add the google-auth module with `npmn install @webda/google-auth`
 
-Then you should be able to login with Google by access `http://localhost:18080/auth/google`
+Then you should be able to login with Google by accessing `http://localhost:18080/auth/google`
 
-## Restrict Contact to current user
+## Restrict Contact to the current user
 
 We can now restrict the contact to the current user, by extending the `OwnerModel` instead of `CoreModel` and removing the `canAct` method.
 
@@ -362,11 +362,11 @@ import { Expose, OwnerModel } from "@webda/core";
 @Expose()
 export class Contact extends OwnerModel {
   /**
-   * First name for our contact
+   * First name of our contact
    */
   firstName: string;
   /**
-   * Last name for our contact
+   * Last name of our contact
    */
   lastName: string;
   /**
@@ -383,8 +383,8 @@ export class Contact extends OwnerModel {
 }
 ```
 
-If you refresh the application, now no models is showing, but if you create a new Contact it will show up.
-You can play with the application and see that the contact is only visible by the user that created it.
+If you refresh the application, now no models are showing, but if you create a new Contact it will show up.
+You can play with the application and see that the contact is only visible to the user that created it.
 
 ## Binaries and files
 
@@ -403,7 +403,8 @@ Add the following configuration to your `webda.config.json`
       "folder": "./binaries",
       "models": {
         "*": ["*"]
-      }
+      },
+      "url": "/"
     },
   ...
 }
@@ -422,22 +423,22 @@ export class Contact extends OwnerModel {
 }
 ```
 
-If you want to only store on file, you can use `Binary` instead of `Binaries`.
+If you want to only store one file, you can use `Binary` instead of `Binaries`.
 You can now upload a photo to your contact, it will be stored in the `binaries` folder.
 
-We know have new routes:
+We now have new routes:
 
 - /contacts/{uuid}/photos
 - /contacts/{uuid}/photos/{index}
 - /contacts/{uuid}/photos/{index}/{hash}
 
-This are the route to manage upload and download of the photos.
+These are the route to manage upload and download of the photos.
 
-Webda use a challenge mechanism to upload files, so you need to call the `/contacts/{uuid}/photos` route to get a challenge.
+Webda uses a challenge mechanism to upload files, so you need to call the `/contacts/{uuid}/photos` route to get a challenge.
 Then you can upload the file with the challenge, or not if the file is already on our servers.
 It also allows direct upload to AWS S3 or Google Cloud Storage.
 
-To allow the frontend application to know that we know have photos available, let's add a route /contacts/version that will return the version of the model.
+To allow the frontend application to know that we now have photos available, let's add a route /contacts/version that will return the version of the model.
 
 ```
 import { Action, Binaries, Expose, OwnerModel, WebContext } from "@webda/core";
@@ -457,7 +458,7 @@ export class Contact extends OwnerModel {
 }
 ```
 
-Refresh the app, it should know display the photos upload form and the photos.
+Refresh the app, it should now display the photos upload form and the photos.
 
 ## Deploy
 
@@ -465,7 +466,7 @@ Let's deploy our application.
 
 ### AWS
 
-Currently our application store all data within the memory, so we need to switch to DynamoDB.
+Currently our application stores all data within the memory, so we need to switch to DynamoDB.
 
 Create a deployment `deployments/aws.json`:
 
@@ -503,8 +504,8 @@ Create a deployment `deployments/kubernetes.json`:
 
 ## Conclusion
 
-You can continue this by adding more secure API with `@webda/hawk`, add metrics for your application with `@webda/prometheus`.
-You can also add elasticsearch to your application to allow full text search with `@webda/elasticsearch`.
+You can continue this by adding a more secure API with `@webda/hawk`, add metrics for your application with `@webda/prometheus`.
+You can also add elasticsearch to your application to allow full-text search with `@webda/elasticsearch`.
 
 ## Next tutorials
 
