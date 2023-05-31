@@ -185,7 +185,22 @@ You can serve your API already:
 yarn webda debug
 ```
 
-You have a frontend available to test the API: https://loopingz.github.io/webda.io-tutorial/
+You have a frontend available to test the API hosted on https://loopingz.github.io/webda.io-tutorial/
+Because of cookie security we need to expose the UI on the same host, or expose the API through https, as it is easier to expose the UI on the same host with our `ProxyService` let's add this to our webda.config.json
+
+```
+  "services": {
+    ...
+    "Proxy": {
+      "type": "ProxyService",
+      "backend": "https://loopingz.github.io/webda.io-tutorial/",
+      "url": "/"
+    },
+    ...
+  }
+```
+
+Go to our application `http://localhost:18080/`
 
 If you prefer `GraphQL`, you can use our module:
 
@@ -382,21 +397,7 @@ export class Contact extends OwnerModel {
 }
 ```
 
-Because of cookie security we need to expose the UI on the same host, or expose the API through https, as it is easier to expose the UI on the same host with our `ProxyService` let's add this to our webda.config.json
-
-```
-  "services": {
-    ...
-    "Proxy": {
-      "type": "ProxyService",
-      "backend": "https://loopingz.github.io/webda.io-tutorial/",
-      "url": "/"
-    },
-    ...
-  }
-```
-
-If you go to our application `http://localhost:18080/`, now no models are showing, but if you create a new Contact it will show up.
+Now no models are showing, but if you create a new Contact it will show up.
 You can play with the application and see that the contact is only visible to the user that created it.
 
 ## Binaries and files
