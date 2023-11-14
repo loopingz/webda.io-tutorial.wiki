@@ -520,8 +520,21 @@ Create a deployment `deployments/kubernetes.json`:
 
 ## Conclusion
 
-You can continue this by adding a more secure API with `@webda/hawk`, add metrics for your application with `@webda/prometheus`.
+You can continue this by adding a more secure API with `@webda/hawk`, add metrics for your application.
 You can also add elasticsearch to your application to allow full-text search with `@webda/elasticsearch`.
+
+### Prometheus metrics
+
+```
+"services": {
+ ...
+ "PrometheusService": {
+   "type": "Webda/PrometheusService",
+   "portNumber": "9090"
+ }
+ ...
+}
+```
 
 ## Next tutorials
 
